@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleRack — Contemporary Fashion for Women, Men, Kids &amp; Accessories</title>
+  <meta name="description" content="Shop curated Indian-market fashion across Women, Men, Kids, Beauty and Accessories on StyleRack." />
+
+  <!-- Google Fonts: Playfair Display (Headings) & Poppins (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Preloader: Needle & Thread Brand Mark -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <svg class="preloader__svg" viewBox="0 0 80 80" width="68" height="68">
+        <path class="preloader__thread" d="M12 58 Q30 14 50 42 T72 22" fill="none" stroke="#0F6B5C" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="56" y1="12" x2="26" y2="62" stroke="#1E1F26" stroke-width="2.8" stroke-linecap="round"/>
+        <ellipse cx="53" cy="17" rx="2.2" ry="4.5" transform="rotate(30 53 17)" fill="#FAF7F2" stroke="#1E1F26" stroke-width="1.3"/>
+      </svg>
+      <p class="preloader__brand">StyleRack</p>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Rotating Slim Announcement Strip -->
+  <div id="announcement-strip" class="announcement-strip" role="region" aria-label="Promotions">
+    <p id="announcement-text" class="announcement-strip__text">
+      Christmas Eve Sale live · Free shipping over ₹2,999 · Code XMAS25
+    </p>
+  </div>
+
+  <!-- Sticky Site Header -->
+  <header id="site-header" class="site-header">
+    <div class="site-header__bar container">
+      <div class="site-header__left">
+        <button id="btn-drawer-open" class="icon-btn" type="button" aria-label="Open category menu" aria-expanded="false" aria-controls="category-drawer">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="15" y2="18"></line>
+          </svg>
+        </button>
+
+        <a href="#/" id="brand-logo" class="brand-logo" aria-label="StyleRack Home">
+          <svg class="brand-logo__icon" viewBox="0 0 36 28" width="30" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 C18 2.8 22 2.8 22 5.8 C22 8 18 9 18 11.5"></path>
+            <path d="M18 11.5 L4 21.5 C2.8 22.4 3.4 24 5 24 L31 24 C32.6 24 33.2 22.4 32 21.5 Z"></path>
+          </svg>
+          <span class="brand-logo__text">StyleRack</span>
+        </a>
+      </div>
+
+      <div class="site-header__actions">
+        <button id="btn-quiz-open" class="header-pill-btn" type="button" aria-label="Open Style Quiz">
+          Style Quiz
+        </button>
+
+        <button id="btn-theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="btn-wishlist-open" class="icon-btn icon-btn--badged" type="button" aria-label="Open Wishlist">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span id="wishlist-count" class="icon-badge" aria-live="polite">0</span>
+        </button>
+
+        <button id="btn-cart-open" class="icon-btn icon-btn--badged" type="button" aria-label="Open Shopping Bag">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span id="cart-count" class="icon-badge" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar + Quick Gender Pills directly below Header -->
+    <div class="header-search container">
+      <div class="search-box">
+        <svg class="search-box__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="global-search-input"
+          class="search-box__input"
+          type="search"
+          autocomplete="off"
+          placeholder="Search emerald sarees, men's sherwanis, cable cardigans..."
+          aria-label="Search garments, categories and styles"
+        />
+        <button id="btn-search-submit" class="search-box__submit" type="button" aria-label="Submit search">Search</button>
+        <div id="search-suggestions" class="search-suggestions" role="listbox" hidden></div>
+      </div>
+
+      <div id="search-trending-chips" class="trending-search-row" aria-label="Trending searches">
+        <span class="trending-search-row__label">Trending:</span>
+        <button type="button" class="mini-chip" data-search="Saree">Silk Sarees</button>
+        <button type="button" class="mini-chip" data-search="Sherwani">Sherwanis</button>
+        <button type="button" class="mini-chip" data-search="Jeans">Denim Jeans</button>
+        <button type="button" class="mini-chip" data-search="Cardigan">Cardigans</button>
+        <button type="button" class="mini-chip" data-search="Under 590">Under ₹590</button>
+      </div>
+
+      <nav id="quick-gender-row" class="quick-gender-row" aria-label="Department quick links">
+        <a href="#/shop?gender=women" class="quick-gender-pill">Women</a>
+        <a href="#/shop?gender=men" class="quick-gender-pill">Men</a>
+        <a href="#/shop?gender=kids" class="quick-gender-pill">Kids</a>
+        <a href="#/shop?category=Bags" class="quick-gender-pill">Accessories</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Primary Single-Page Router Outlet -->
+  <main id="app-main" class="app-main" tabindex="-1"></main>
+
+  <!-- Footer with SVG Wave Top -->
+  <footer id="site-footer" class="site-footer">
+    <svg class="site-footer__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,48 C240,92 480,8 720,44 C960,80 1200,12 1440,48 L1440,80 L0,80 Z"></path>
+    </svg>
+
+    <div class="site-footer__content container">
+      <!-- Store Benefits Row -->
+      <section class="benefits-row" aria-label="StyleRack promises">
+        <article class="benefit-item">
+          <span class="benefit-item__icon" aria-hidden="true">⚡</span>
+          <div>
+            <h3>Express Dispatch</h3>
+            <p>Fast delivery across 18,000+ pincodes</p>
+          </div>
+        </article>
+        <article class="benefit-item">
+          <span class="benefit-item__icon" aria-hidden="true">↺</span>
+          <div>
+            <h3>7-Day Easy Returns</h3>
+            <p>Hassle-free doorstep pickup &amp; exchanges</p>
+          </div>
+        </article>
+        <article class="benefit-item">
+          <span class="benefit-item__icon" aria-hidden="true">₹</span>
+          <div>
+            <h3>Cash on Delivery</h3>
+            <p>Available alongside UPI &amp; Cards</p>
+          </div>
+        </article>
+        <article class="benefit-item">
+          <span class="benefit-item__icon" aria-hidden="true">✦</span>
+          <div>
+            <h3>Curated Quality</h3>
+            <p>Tailored silhouettes &amp; verified fabrics</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Newsletter & Footer Links -->
+      <div class="footer-grid">
+        <div class="footer-newsletter">
+          <h2 class="footer-heading">Join the StyleRack Edit</h2>
+          <p class="footer-sub">Get early access to seasonal lookbooks, festive codes &amp; ₹590 drops.</p>
+          <form id="newsletter-form" class="newsletter-form" novalidate>
+            <input id="newsletter-email" type="email" placeholder="Enter your email address" aria-label="Email address" required />
+            <button type="submit" class="btn btn--primary">Subscribe</button>
+          </form>
+          <p id="newsletter-feedback" class="newsletter-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Shop Departments</h4>
+          <ul>
+            <li><a href="#/shop?gender=women">Women's Fashion</a></li>
+            <li><a href="#/shop?gender=men">Men's Wardrobe</a></li>
+            <li><a href="#/shop?gender=kids">Kids' Corner</a></li>
+            <li><a href="#/shop?category=Bags">Bags &amp; Footwear</a></li>
+            <li><a href="#/shop?category=Jewellery">Jewellery &amp; Watches</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Curated Edits</h4>
+          <ul>
+            <li><a href="#/shop?maxPrice=590">All Under ₹590</a></li>
+            <li><a href="#/shop?tag=Accessories%20from%2090">Accessories From ₹90</a></li>
+            <li><a href="#/shop?tag=Cosy%20Knit%20Club">Cosy Knit Club</a></li>
+            <li><a href="#/shop?tag=Men's%20Festive%20Edit">Men's Festive Edit</a></li>
+            <li><a href="#/checkout">Checkout Bag</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Quick Actions</h4>
+          <ul>
+            <li><button type="button" class="link-btn" id="footer-spin-btn">Spin Coupon Wheel</button></li>
+            <li><button type="button" class="link-btn" id="footer-quiz-btn">Take Style Quiz</button></li>
+            <li><button type="button" class="link-btn" id="footer-wishlist-btn">Saved Wishlist</button></li>
+            <li><button type="button" class="link-btn" id="btn-back-top">Back to Top ↑</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 StyleRack Apparel Studio. Crafted with pure HTML5, CSS3 &amp; Vanilla JS.</p>
+        <p>Promo codes: <strong>STYLE10</strong> · <strong>FESTIVE20</strong> · <strong>XMAS25</strong> · <strong>WELCOME5</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Category Navigation Drawer (Left) -->
+  <aside id="category-drawer" class="drawer drawer--left" role="dialog" aria-modal="true" aria-label="All Categories" hidden>
+    <div class="drawer__header">
+      <span class="drawer__title">Browse Categories</span>
+      <button type="button" class="icon-btn" data-close-drawer="category-drawer" aria-label="Close menu">&times;</button>
+    </div>
+    <div id="drawer-accordions" class="drawer__body"></div>
+  </aside>
+
+  <!-- Shopping Cart Drawer (Right) -->
+  <aside id="cart-drawer" class="drawer drawer--right" role="dialog" aria-modal="true" aria-label="Shopping Bag" hidden>
+    <div class="drawer__header">
+      <span class="drawer__title">Your Shopping Bag (<span id="cart-drawer-count">0</span>)</span>
+      <button type="button" class="icon-btn" data-close-drawer="cart-drawer" aria-label="Close bag">&times;</button>
+    </div>
+
+    <div class="shipping-meter">
+      <p id="shipping-meter-text" class="shipping-meter__text">Add ₹2,999 more for FREE delivery</p>
+      <div class="shipping-meter__track">
+        <div id="shipping-meter-fill" class="shipping-meter__fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div id="cart-items-list" class="drawer__body cart-items-list"></div>
+
+    <div id="cart-summary" class="cart-summary">
+      <form id="promo-form" class="promo-form">
+        <input id="promo-input" type="text" placeholder="Promo code (e.g. XMAS25)" aria-label="Promo code" />
+        <button type="submit" class="btn btn--outline btn--sm">Apply</button>
+      </form>
+      <p id="promo-status" class="promo-status" aria-live="polite"></p>
+
+      <div class="cart-totals" aria-live="polite">
+        <div class="cart-totals__row"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+        <div class="cart-totals__row cart-totals__row--discount" id="cart-discount-row" hidden><span>Promo Discount</span><span id="cart-discount">-₹0</span></div>
+        <div class="cart-totals__row"><span>Shipping</span><span id="cart-shipping">₹0</span></div>
+        <div class="cart-totals__row"><span>GST (5%)</span><span id="cart-gst">₹0</span></div>
+        <div class="cart-totals__row cart-totals__row--grand"><span>Grand Total</span><span id="cart-grand-total">₹0</span></div>
+      </div>
+
+      <button id="btn-go-checkout" type="button" class="btn btn--primary btn--full">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer (Right) -->
+  <aside id="wishlist-drawer" class="drawer drawer--right" role="dialog" aria-modal="true" aria-label="Saved Wishlist" hidden>
+    <div class="drawer__header">
+      <span class="drawer__title">Saved Favourites (<span id="wishlist-drawer-count">0</span>)</span>
+      <button type="button" class="icon-btn" data-close-drawer="wishlist-drawer" aria-label="Close wishlist">&times;</button>
+    </div>
+    <div id="wishlist-items-list" class="drawer__body"></div>
+  </aside>
+
+  <!-- Drawer Backdrop -->
+  <div id="drawer-backdrop" class="backdrop" hidden></div>
+
+  <!-- Quick Size Picker Popup -->
+  <div id="size-picker-modal" class="modal" role="dialog" aria-modal="true" aria-label="Choose Size" hidden>
+    <div class="modal__card modal__card--sm">
+      <button type="button" class="modal__close" data-close-modal="size-picker-modal" aria-label="Close">&times;</button>
+      <div id="size-picker-body"></div>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div id="quick-view-modal" class="modal" role="dialog" aria-modal="true" aria-label="Quick View" hidden>
+    <div class="modal__card modal__card--lg">
+      <button type="button" class="modal__close" data-close-modal="quick-view-modal" aria-label="Close">&times;</button>
+      <div id="quick-view-body"></div>
+    </div>
+  </div>
+
+  <!-- Size Guide Modal -->
+  <div id="size-guide-modal" class="modal" role="dialog" aria-modal="true" aria-label="Size Guide" hidden>
+    <div class="modal__card modal__card--md">
+      <button type="button" class="modal__close" data-close-modal="size-guide-modal" aria-label="Close">&times;</button>
+      <h2 class="modal__title">StyleRack Size Guide (Inches)</h2>
+      <p class="modal__sub">Measured flat across garments. When between sizes, pick one size up for relaxed comfort.</p>
+      <div class="table-scroll">
+        <table class="size-table">
+          <thead>
+            <tr><th>Size</th><th>Chest / Bust</th><th>Waist</th><th>Hip</th><th>Kurta / Dress Length</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>XS</td><td>34"</td><td>26"</td><td>36"</td><td>40"</td></tr>
+            <tr><td>S</td><td>36"</td><td>28"</td><td>38"</td><td>41"</td></tr>
+            <tr><td>M</td><td>38"</td><td>30"</td><td>40"</td><td>42"</td></tr>
+            <tr><td>L</td><td>40"</td><td>32"</td><td>42"</td><td>43"</td></tr>
+            <tr><td>XL</td><td>42"</td><td>34"</td><td>44"</td><td>44"</td></tr>
+            <tr><td>XXL</td><td>44"</td><td>36"</td><td>46"</td><td>45"</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spin-the-Wheel Coupon Modal -->
+  <div id="wheel-modal" class="modal" role="dialog" aria-modal="true" aria-label="Spin the StyleRack Coupon Wheel" hidden>
+    <div class="modal__card modal__card--md wheel-modal-card">
+      <button type="button" class="modal__close" data-close-modal="wheel-modal" aria-label="Close">&times;</button>
+      <h2 class="modal__title">Spin &amp; Unlock Your Holiday Treat</h2>
+      <p class="modal__sub">One festive spin per session — apply your code directly in the bag.</p>
+      <div class="wheel-stage">
+        <div class="wheel-pointer" aria-hidden="true">▼</div>
+        <div id="coupon-wheel" class="coupon-wheel">
+          <span class="wheel-slice s1">XMAS25</span>
+          <span class="wheel-slice s2">STYLE10</span>
+          <span class="wheel-slice s3">FESTIVE20</span>
+          <span class="wheel-slice s4">WELCOME5</span>
+        </div>
+      </div>
+      <button id="btn-spin-wheel" type="button" class="btn btn--primary">Spin the Wheel</button>
+      <p id="wheel-result" class="wheel-result" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Style Quiz Modal -->
+  <div id="quiz-modal" class="modal" role="dialog" aria-modal="true" aria-label="Personal Style Quiz" hidden>
+    <div class="modal__card modal__card--md">
+      <button type="button" class="modal__close" data-close-modal="quiz-modal" aria-label="Close">&times;</button>
+      <div id="quiz-body"></div>
+    </div>
+  </div>
+
+  <!-- Compare Bar & Compare Modal (Up to 3 Items) -->
+  <div id="compare-bar" class="compare-bar" hidden>
+    <span id="compare-bar-text">0/3 items selected for compare</span>
+    <div class="compare-bar__actions">
+      <button id="btn-open-compare" type="button" class="btn btn--primary btn--sm">Compare Now</button>
+      <button id="btn-clear-compare" type="button" class="btn btn--outline btn--sm">Clear</button>
+    </div>
+  </div>
+
+  <div id="compare-modal" class="modal" role="dialog" aria-modal="true" aria-label="Compare Garments" hidden>
+    <div class="modal__card modal__card--lg">
+      <button type="button" class="modal__close" data-close-modal="compare-modal" aria-label="Close">&times;</button>
+      <h2 class="modal__title">Side-by-Side Comparison</h2>
+      <div id="compare-body" class="table-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Floating Need Help? Chat Widget -->
+  <div id="help-widget" class="help-widget">
+    <div id="help-panel" class="help-panel" hidden>
+      <div class="help-panel__header">
+        <strong>StyleRack Concierge</strong>
+        <button type="button" id="btn-help-close" aria-label="Close help chat">&times;</button>
+      </div>
+      <div id="help-messages" class="help-panel__body">
+        <p class="help-msg help-msg--bot">Hi there! Need sizing tips, delivery timelines, or a festive promo code?</p>
+      </div>
+      <div class="help-panel__quick">
+        <button type="button" class="mini-chip" data-help-q="Shipping &amp; returns?">Shipping</button>
+        <button type="button" class="mini-chip" data-help-q="Any promo codes?">Promo Codes</button>
+        <button type="button" class="mini-chip" data-help-q="How do sizes run?">Sizing</button>
+      </div>
+      <form id="help-form" class="help-panel__form">
+        <input id="help-input" type="text" placeholder="Ask a question..." aria-label="Ask StyleRack Concierge" />
+        <button type="submit" class="btn btn--primary btn--sm">Send</button>
+      </form>
+    </div>
+    <button id="btn-help-toggle" class="help-fab" type="button" aria-label="Need help?">
+      Need help?
+    </button>
+  </div>
+
+  <!-- Mobile Bottom Tab Bar (44px+ tap targets) -->
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+    <a href="#/" class="mobile-tab" data-tab="home">
+      <span aria-hidden="true">⌂</span><span>Home</span>
+    </a>
+    <a href="#/shop" class="mobile-tab" data-tab="shop">
+      <span aria-hidden="true">▤</span><span>Shop</span>
+    </a>
+    <button type="button" class="mobile-tab" id="mob-search-focus">
+      <span aria-hidden="true">⌕</span><span>Search</span>
+    </button>
+    <button type="button" class="mobile-tab" id="mob-wishlist-open">
+      <span aria-hidden="true">♡</span><span>Saved</span>
+    </button>
+    <button type="button" class="mobile-tab" id="mob-cart-open">
+      <span aria-hidden="true">🛍</span><span>Bag (<em id="mob-cart-count">0</em>)</span>
+    </button>
+  </nav>
+
+  <!-- Toast / Undo Region & Confetti Canvas -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
